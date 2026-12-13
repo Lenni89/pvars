@@ -28,6 +28,8 @@ covariance matrix `cov_u` that has been used for the identification of `B`.
 * `id.grt` and `pid.grt` now allow selecting the residual covariance matrix via 
 `cov_u`, as in `id.iv` and `pid.iv`. The default `cov_u="OMEGA"` maintains the 
 previous results.
+* `hd.exact` is a new tool for dynamic analysis in **pvars** that implements 
+(exact) historical decomposition of the observed time series.
 
 ### Changes or Improvements: 
 * `fevd.id` has been renamed into `fevd.varx` to dispatch on the parent class 

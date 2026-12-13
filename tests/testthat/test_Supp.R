@@ -4,11 +4,11 @@
 ###  UNIT TESTS  ###
 ####################
 #
-# For exported "svarfevd", "svarirf",  
+# For exported "svarfevd", "svarhd", "svarirf",
 # "sboot" functions, and supporting modules.
 
 
-test_that("irf.*() and fevd.*() provide the same results for 'svars', 'L.varx', and 'pvarx'", {
+test_that("irf.*(), fevd.*(), and hd.exact() provide the same results for 'svars', 'L.varx', and 'pvarx'", {
   # prepare data #
   data("PCAP")
   names_k = c("g", "k", "l", "y")  # variable names
@@ -39,6 +39,10 @@ test_that("irf.*() and fevd.*() provide the same results for 'svars', 'L.varx', 
   R.irf_pid_i = irf.pvarx(R.pid,   n.ahead=n.ahead, idx_i=1)
   R.irf_id_i  = irf.varx(R.pid$L.varx[[1]], n.ahead=n.ahead)
   
+  # calculate HD #
+  R.hd  = hd.exact(R.svars)
+  idx_s = 1:ncol(R.svars$B)  # structural shocks
+  
   # check #
   ### Note that irf.svars (version 1.3.8) produces IRF over the interval [0, n.ahead-1]!
   idx_row = 1:n.ahead
@@ -49,6 +53,42 @@ test_that("irf.*() and fevd.*() provide the same results for 'svars', 'L.varx', 
   expect_equal(R.irf_pid,  R.irf_pid_L)
   expect_equal(R.irf_varx, R.irf_pid_i)
   expect_equal(R.irf_id_i, R.irf_pid_i)
+  for(k in seq_along(names_k)){
+    R.svhd = svars::hd(R.svars, series=k)$hidec
+    expect_equal(length(R.hd$time), nrow(R.svhd))
+    expect_equal(c(t(R.hd$HD[k, idx_s, ])), c(R.svhd[ , -(1:2)]))  # cumulative effects of the shocks
+    expect_equal(unname(colSums(R.hd$HD[k, idx_s, ])), c(R.svhd[ , 2]))  # constructed series
+  }
+})
+
+
+test_that("hd.exact() adds up exactly to the observed series", {
+  # define #
+  tolerant = 1e-10
+  addup <- function(x) max(abs(x$y - apply(x$HD, c(1,3), sum)))
+  
+  # SVAR with seasonal dummies #
+  data("USA")
+  R.vars = vars::VAR(USA, p=2, type="both", season=4)
+  R.hd   = hd.exact(svars::id.chol(R.vars))
+  expect_lt(addup(R.hd), tolerant)
+  expect_equal(dimnames(R.hd$HD)[[2]][4:5], c("initial", "deterministic"))
+  
+  # SVECM with a trend break, i.e. restricted 'D1' enters with 'y_{t-1}' #
+  names_k = c("prod", "e", "U", "rw")
+  SR = matrix(NA, nrow=4, ncol=4); SR[4, 2] = 0
+  LR = matrix(NA, nrow=4, ncol=4); LR[1, 2:4] = 0; LR[2:4, 4] = 0
+  R.vecm = VECM(y=vars::Canada[ , names_k], dim_p=3, dim_r=1, type="Case4", t_D1=list(t_break=40))
+  expect_lt(addup(hd.exact(id.grt(R.vecm, LR=LR, SR=SR))), tolerant)
+  
+  # partially identified proxy SVAR #
+  data("PCIT")
+  names_k = c("APITR", "ACITR", "PITB", "CITB", "GOV", "RGDP", "DEBT")
+  R.vars = vars::VAR(PCIT[ , names_k], p=4, type="const")
+  R.idBL = id.iv(R.vars, iv=PCIT[-(1:4), c("m_PI", "m_CI")], S2="MR", cov_u="OMEGA")
+  R.hd   = hd.exact(R.idBL)
+  expect_lt(addup(R.hd), tolerant)
+  expect_equal(dimnames(R.hd$HD)[[2]][3], "unidentified")
 })
 
 
