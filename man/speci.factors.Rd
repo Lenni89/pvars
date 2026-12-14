@@ -128,6 +128,6 @@ Onatski, A. (2010):
 }
 \seealso{
 Other specification functions:
-\code{\link[=speci.VAR]{speci.VAR()}}
+  \code{\link{speci.VAR}()}
 }
 \concept{specification functions}

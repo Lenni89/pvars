@@ -41,7 +41,7 @@ Banerjee, A., and Carrion-i-Silvestre, J. L. (2015):
   \emph{Journal of Applied Econometrics}, 30 (1), pp. 1-23.
 }
 \seealso{
-Other data sets:
+Other datasets:
 \code{\link{EURO}},
 \code{\link{EU_w}},
 \code{\link{ICAP}},
@@ -50,5 +50,5 @@ Other data sets:
 \code{\link{PCAP}},
 \code{\link{PCIT}}
 }
-\concept{data sets}
+\concept{datasets}
 \keyword{datasets}

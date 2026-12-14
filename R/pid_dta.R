@@ -108,7 +108,12 @@
 #' plot(R.irf, selection=list(1:2, 3:4))
 #' }
 #' 
-#' @family panel identification functions
+#' @seealso Other panel identification functions:
+#'   \code{\link{pid.chol}()},
+#'   \code{\link{pid.dc}()},
+#'   \code{\link{pid.grt}()},
+#'   \code{\link{pid.iv}()}
+#' @concept panel identification functions
 #' @importFrom copula indepTestSim
 #' @importFrom pbapply pblapply
 #' @importFrom DEoptim DEoptim.control DEoptim
@@ -333,7 +338,12 @@ pid.cvm <- function(x, combine=c("group", "pool", "indiv"), n.factors=NULL, dd=N
 #'   scaled by 0.01, unlike in HW. Note that both bootstrap procedures keep 
 #'   \code{D} fixed over their iterations. 
 #' @example inst/examples/pid_dc.R
-#' @family panel identification functions
+#' @seealso Other panel identification functions:
+#'   \code{\link{pid.chol}()},
+#'   \code{\link{pid.cvm}()},
+#'   \code{\link{pid.grt}()},
+#'   \code{\link{pid.iv}()}
+#' @concept panel identification functions
 #' @importFrom steadyICA steadyICA W2theta
 #' @export
 #' 
@@ -554,7 +564,12 @@ pid.dc <- function(x, combine=c("group", "pool", "indiv"), n.factors=NULL, n.ite
 #' R.pid  = pid.iv(L.vars, iv=L.iv, S2="NQ", cov_u="SIGMA", combine="pool")
 #' colnames(R.pid$B)[1:2] = names_s  # labeling
 #' 
-#' @family panel identification functions
+#' @seealso Other panel identification functions:
+#'   \code{\link{pid.chol}()},
+#'   \code{\link{pid.cvm}()},
+#'   \code{\link{pid.dc}()},
+#'   \code{\link{pid.grt}()}
+#' @concept panel identification functions
 #' @importFrom steadyICA steadyICA W2theta
 #' @export
 #' 

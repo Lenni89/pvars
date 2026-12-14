@@ -56,9 +56,9 @@ Sims, C. A. (1980):
 }
 \seealso{
 Other panel identification functions:
-\code{\link[=pid.cvm]{pid.cvm()}},
-\code{\link[=pid.dc]{pid.dc()}},
-\code{\link[=pid.grt]{pid.grt()}},
-\code{\link[=pid.iv]{pid.iv()}}
+  \code{\link{pid.cvm}()},
+  \code{\link{pid.dc}()},
+  \code{\link{pid.grt}()},
+  \code{\link{pid.iv}()}
 }
 \concept{panel identification functions}

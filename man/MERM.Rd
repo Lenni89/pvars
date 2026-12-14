@@ -30,7 +30,7 @@ Oersal, D. D. K., and Arsova, A. (2017):
   \emph{Econometrics and Statistics}, 2, pp. 61-72.
 }
 \seealso{
-Other data sets:
+Other datasets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},
@@ -39,5 +39,5 @@ Other data sets:
 \code{\link{PCAP}},
 \code{\link{PCIT}}
 }
-\concept{data sets}
+\concept{datasets}
 \keyword{datasets}

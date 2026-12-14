@@ -151,6 +151,6 @@ Lange, A., Dalheimer, B., Herwartz, H., and Maxand, S. (2021):
   by Lange et al. (2021) in \strong{svars}.
 
 Other identification functions:
-\code{\link[=id.grt]{id.grt()}}
+  \code{\link{id.grt}()}
 }
 \concept{identification functions}

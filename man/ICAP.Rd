@@ -44,7 +44,7 @@ Calderon, C., Moral-Benito, E., and Serven, L. (2015):
   \emph{Journal of Applied Econometrics}, 30 (2), pp. 177-198.
 }
 \seealso{
-Other data sets:
+Other datasets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},
@@ -53,5 +53,5 @@ Other data sets:
 \code{\link{PCAP}},
 \code{\link{PCIT}}
 }
-\concept{data sets}
+\concept{datasets}
 \keyword{datasets}

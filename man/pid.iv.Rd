@@ -127,9 +127,9 @@ Empting, L. F. T., Oeztuerk, S., Maxand, S., and Wagner, K. (2026):
 }
 \seealso{
 Other panel identification functions:
-\code{\link[=pid.chol]{pid.chol()}},
-\code{\link[=pid.cvm]{pid.cvm()}},
-\code{\link[=pid.dc]{pid.dc()}},
-\code{\link[=pid.grt]{pid.grt()}}
+  \code{\link{pid.chol}()},
+  \code{\link{pid.cvm}()},
+  \code{\link{pid.dc}()},
+  \code{\link{pid.grt}()}
 }
 \concept{panel identification functions}

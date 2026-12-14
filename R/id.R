@@ -71,8 +71,10 @@
 #'   "\strong{svars}: An R Package for Data-Driven Identification in Multivariate Time Series Analysis", 
 #'   \emph{Journal of Statistical Software}, 97 (5), pp. 1-34.
 #' @seealso \ldots the individual identification approaches 
-#'   by Lange et al. (2021) in \strong{svars}.
-#' @family identification functions
+#'   by Lange et al. (2021) in \strong{svars}. 
+#' @seealso Other identification functions:
+#'   \code{\link{id.grt}()}
+#' @concept identification functions
 #' @example inst/examples/id_iv.R
 #' @export
 #' 
@@ -155,7 +157,9 @@ id.iv <- function(x, iv, S2=c("MR", "JL", "NQ", "LT"), cov_u="OMEGA", dim_K1=NUL
 #' R.vecm = VECM(y=Canada[ , names_k], dim_p=3, dim_r=1, type="Case4")
 #' R.grt  = id.grt(R.vecm, LR=LR, SR=SR)
 #' 
-#' @family identification functions
+#' @seealso Other identification functions:
+#'   \code{\link{id.iv}()}
+#' @concept identification functions
 #' @export
 #' 
 id.grt <- function(x, LR=NULL, SR=NULL, cov_u="OMEGA", start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){

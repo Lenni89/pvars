@@ -161,6 +161,6 @@ Yang, M. (2002):
 }
 \seealso{
 Other specification functions:
-\code{\link[=speci.factors]{speci.factors()}}
+  \code{\link{speci.factors}()}
 }
 \concept{specification functions}

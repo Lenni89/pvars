@@ -95,7 +95,9 @@
 #'   theme_bw()
 #' plot(F.factors)
 #' 
-#' @family specification functions
+#' @seealso Other specification functions:
+#'   \code{\link{speci.VAR}()}
+#' @concept specification functions
 #' @export
 #' 
 speci.factors <- function(L.data, k_max=20, n.iterations=4, differenced=FALSE, centered=FALSE, scaled=FALSE, n.factors=NULL){
@@ -301,7 +303,9 @@ speci.factors <- function(L.data, k_max=20, n.iterations=4, differenced=FALSE, c
 #'   theme_bw()
 #' plot(F.heat)
 #' 
-#' @family specification functions
+#' @seealso Other specification functions:
+#'   \code{\link{speci.factors}()}
+#' @concept specification functions
 #' @export
 #' 
 speci.VAR <- function(x, lag_set=1:10, dim_m=FALSE, trim=0.15, type_break="const", add_dummy=FALSE, n.cores=1){

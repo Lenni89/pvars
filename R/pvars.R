@@ -70,7 +70,7 @@ NULL
 #'   over the sample period in Herwartz, Wang (2024).
 #' @usage data("EU_w")
 #' @format A numeric vector containing 14 named elements.
-#' @family data sets
+#' @family datasets
 #' @references Herwartz, H., and Wang, S. (2024): 
 #'   "Statistical Identification in Panel Structural Vector Autoregressive 
 #'   Models Based on Independence Criteria", 
@@ -106,7 +106,7 @@ NULL
 #' @usage data("EURO")
 #' @format A list-format data panel of class '\code{list}' 
 #'   containing 15 '\code{data.frame}' objects with named time series.
-#' @family data sets
+#' @family datasets
 #' @references Herwartz, H., and Wang, S. (2024): 
 #'   "Statistical Identification in Panel Structural Vector Autoregressive 
 #'   Models Based on Independence Criteria", 
@@ -140,7 +140,7 @@ NULL
 #' @format A long-format data panel of class '\code{data.frame}', 
 #'   where the columns \code{id_i} and \code{id_t} 
 #'   indicate the country and month respectively.
-#' @family data sets
+#' @family datasets
 #' @references Banerjee, A., and Carrion-i-Silvestre, J. L. (2015): 
 #'   "Cointegration in Panel Data with Structural Breaks and Cross-Section Dependence", 
 #'   \emph{Journal of Applied Econometrics}, 30 (1), pp. 1-23.
@@ -175,7 +175,7 @@ NULL
 #' @format A long-format data panel of class '\code{data.frame}', 
 #'   where the columns \code{id_i} and \code{id_t} indicate the country and year 
 #'   respectively. Column \code{COUNTRY} contains the complete country names.   
-#' @family data sets
+#' @family datasets
 #' @references Calderon, C., Moral-Benito, E., and Serven, L. (2015): 
 #'   "Is Infrastructure Capital Productive? A Dynamic Heterogeneous Approach", 
 #'   \emph{Journal of Applied Econometrics}, 30 (2), pp. 177-198.
@@ -195,7 +195,7 @@ NULL
 #' @format A long-format data panel of class '\code{data.frame}', 
 #'   where the columns \code{id_i} and \code{id_t} 
 #'   indicate the country and year respectively.
-#' @family data sets
+#' @family datasets
 #' @references Carrion-i-Silvestre, J. L., and Surdeanu, L. (2011): 
 #'   "Panel Cointegration Rank Testing with Cross-Section Dependence", 
 #'   \emph{Studies in Nonlinear Dynamics & Econometrics}, 15 (4), pp. 1-43.
@@ -227,7 +227,7 @@ NULL
 #' @format A long-format data panel of class '\code{data.frame}', 
 #'   where the columns \code{id_i} and \code{id_t} 
 #'   indicate the country and month respectively.
-#' @family data sets
+#' @family datasets
 #' @references 
 #'   Oersal, D. D. K., and Arsova, A. (2017): 
 #'   "Meta-Analytic Cointegrating Rank Tests for Dependent Panels", 
@@ -263,7 +263,7 @@ NULL
 #' @format A long-format data panel of class '\code{data.frame}', 
 #'   where the columns \code{id_i} and \code{id_t} 
 #'   indicate the country and year respectively.
-#' @family data sets
+#' @family datasets
 #' @references Empting, L. F. T., and Herwartz, H. (2025): 
 #'   "Revisiting the 'Productivity of Public Capital': 
 #'   VAR Evidence on the Heterogeneous Dynamics in a New Panel of 23 OECD Countries".
@@ -300,7 +300,7 @@ NULL
 #' @usage data("PCIT")
 #' @format A time series data set of class '\code{data.frame}', 
 #'   where the column \code{id_t} indicates the quarter of the year.
-#' @family data sets
+#' @family datasets
 #' @references Mertens, K., and Ravn, M. O. (2013):
 #'   "The Dynamic Effects of Personal and Corporate Income Tax Changes in the 
 #'   United States", \emph{American Economic Review}, 103, pp. 1212-1247.

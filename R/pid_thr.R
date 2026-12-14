@@ -42,7 +42,12 @@
 #' L.vars = lapply(L.data, FUN=function(x) vars::VAR(x, p=2, type="both"))
 #' R.pid  = pid.chol(L.vars, order_k=names_k)
 #' 
-#' @family panel identification functions
+#' @seealso Other panel identification functions:
+#'   \code{\link{pid.cvm}()},
+#'   \code{\link{pid.dc}()},
+#'   \code{\link{pid.grt}()},
+#'   \code{\link{pid.iv}()}
+#' @concept panel identification functions
 #' @export
 #' 
 pid.chol <- function(x, order_k=NULL){ 
@@ -173,7 +178,12 @@ pid.chol <- function(x, order_k=NULL){
 #' R.pvec = pvarx.VEC(L.data, lags=2, dim_r=2, type="Case4")
 #' R.pid  = pid.grt(R.pvec, LR=LR, SR=SR)
 #' 
-#' @family panel identification functions
+#' @seealso Other panel identification functions:
+#'   \code{\link{pid.chol}()},
+#'   \code{\link{pid.cvm}()},
+#'   \code{\link{pid.dc}()},
+#'   \code{\link{pid.iv}()}
+#' @concept panel identification functions
 #' @export
 #' 
 pid.grt <- function(x, LR=NULL, SR=NULL, cov_u="OMEGA", start=NULL, max.iter=100, conv.crit=1e-07, maxls=1.0){ 

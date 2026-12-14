@@ -118,7 +118,7 @@ Kamps, C. (2006):
   \emph{IMF Staff Papers}, 53, pp. 120-150.
 }
 \seealso{
-Other data sets:
+Other datasets:
 \code{\link{ERPT}},
 \code{\link{EURO}},
 \code{\link{EU_w}},
@@ -127,5 +127,5 @@ Other data sets:
 \code{\link{MERM}},
 \code{\link{PCIT}}
 }
-\concept{data sets}
+\concept{datasets}
 \keyword{datasets}

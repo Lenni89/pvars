@@ -95,6 +95,6 @@ Pfaff, B. (2008):
   in \code{\link{sboot.mb}}, both provided by the \strong{pvars} package.
 
 Other identification functions:
-\code{\link[=id.iv]{id.iv()}}
+  \code{\link{id.iv}()}
 }
 \concept{identification functions}

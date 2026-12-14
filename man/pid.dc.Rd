@@ -167,9 +167,9 @@ Szekely, G. J., Rizzo, M. L., and Bakirov, N. K. (2007):
 }
 \seealso{
 Other panel identification functions:
-\code{\link[=pid.chol]{pid.chol()}},
-\code{\link[=pid.cvm]{pid.cvm()}},
-\code{\link[=pid.grt]{pid.grt()}},
-\code{\link[=pid.iv]{pid.iv()}}
+  \code{\link{pid.chol}()},
+  \code{\link{pid.cvm}()},
+  \code{\link{pid.grt}()},
+  \code{\link{pid.iv}()}
 }
 \concept{panel identification functions}
