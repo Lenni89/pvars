@@ -18,7 +18,7 @@
 \item{...}{Currently not used.}
 
 \item{selection}{List of two vectors, which select the variables and the components
-to be plotted by their indexes or names, as in \strong{svars}' plot of IRF.
+to be plotted by their indices or names, as in \strong{svars}' plot of IRF.
 If components are dropped, the stacked effects no longer add up to the observed series.
 If \code{NULL} (the default), all variables and components are plotted.}
 

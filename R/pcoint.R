@@ -493,6 +493,7 @@ print.pcoint <- function(x, ...){
   print(matrix_indiv, quote=FALSE)
   cat("\n", header_panel, "\n", sep="")
   print(matrix_panel, quote=FALSE)
+  invisible(x)
 }
 
 

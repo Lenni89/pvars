@@ -214,7 +214,7 @@ pvarx.VEC <- function(L.data, lags, dim_r,
 #' @export
 print.pvarx <- function(x, ...){
   # define
-  x = as.pvarx(x)
+  R.pvarx = as.pvarx(x)
   
   # create headers
   header_0 = "### Panel VAR Model ### \n"
@@ -224,14 +224,15 @@ print.pvarx <- function(x, ...){
   # print
   cat(header_0)
   cat(header_A)
-  print(x$A)
+  print(R.pvarx$A)
   
-  if(identical(unname(x$B), diag(x$args_pvarx$dim_K))){
+  if(identical(unname(R.pvarx$B), diag(R.pvarx$args_pvarx$dim_K))){
     cat("\nModel: Reduced-form VAR \n")
   }else{
     cat(header_B)
-    print(x$B)
+    print(R.pvarx$B)
   }
+  invisible(x)
 }
 
 

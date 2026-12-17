@@ -426,6 +426,7 @@ print.speci <- function(x, ...){
   # print
   cat(header_args, "\n", sep="")
   print(x$selection, quote=FALSE, row.names=FALSE)
+  invisible(x)
 }
 
 

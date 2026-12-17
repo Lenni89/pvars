@@ -126,7 +126,7 @@ VECM <- function(y, dim_p, x=NULL, dim_q=dim_p, dim_r=NULL, beta=NULL,
 #' @export
 print.varx <- function(x, ...){
   # define
-  x = as.varx(x)
+  R.varx = as.varx(x)
   
   # create headers
   header_0 = "### VAR model ### \n"
@@ -136,14 +136,15 @@ print.varx <- function(x, ...){
   # print
   cat(header_0)
   cat(header_A)
-  print(x$A)
+  print(R.varx$A)
   
-  if(identical(unname(x$B), diag(x$dim_K))){
+  if(identical(unname(R.varx$B), diag(R.varx$dim_K))){
     cat("\nModel: Reduced-form VAR \n")
   }else{
     cat(header_B)
-    print(x$B)
+    print(R.varx$B)
   }
+  invisible(x)
 }
 
 

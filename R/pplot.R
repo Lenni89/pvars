@@ -273,6 +273,9 @@ plot.pplot <- function(x, ...){ plot(x$F.plot) }
 #' @method print pplot
 #' @export
 #' 
-print.pplot <- function(x, ...){ print(x$F.plot) }
+print.pplot <- function(x, ...){
+  print(x$F.plot)
+  invisible(x)
+}
 
 

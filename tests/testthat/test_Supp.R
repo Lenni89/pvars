@@ -62,7 +62,7 @@ test_that("irf.*(), fevd.*(), and hd.exact() provide the same results for 'svars
 })
 
 
-test_that("hd.exact() adds up exactly to the observed series", {
+test_that("hd.exact() rejects reduced-form VAR models and adds up exactly to the observed series", {
   # define #
   tolerant = 1e-10
   addup <- function(x) max(abs(x$y - apply(x$HD, c(1,3), sum)))
@@ -71,6 +71,7 @@ test_that("hd.exact() adds up exactly to the observed series", {
   data("USA")
   R.vars = vars::VAR(USA, p=2, type="both", season=4)
   R.hd   = hd.exact(svars::id.chol(R.vars))
+  expect_error(hd.exact(R.vars), "orthogonal shocks")
   expect_lt(addup(R.hd), tolerant)
   expect_equal(dimnames(R.hd$HD)[[2]][4:5], c("initial", "deterministic"))
   

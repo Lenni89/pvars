@@ -154,7 +154,7 @@ print.svarhd <- function(x, ...){
 #' @param x Object of class '\code{svarhd}'.
 #' @param ... Currently not used.
 #' @param selection List of two vectors, which select the variables and the components
-#'   to be plotted by their indexes or names, as in \strong{svars}' plot of IRF.
+#'   to be plotted by their indices or names, as in \strong{svars}' plot of IRF.
 #'   If components are dropped, the stacked effects no longer add up to the observed series.
 #'   If \code{NULL} (the default), all variables and components are plotted.
 #' @param type Character. Either \code{"lines"} (the default) for a line of each

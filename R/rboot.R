@@ -113,6 +113,7 @@ print.rboot <- function(x, ...){
   cat(header_args, "\n", sep="")
   cat(header_test, "\n", sep="")
   print(table_core, quote=FALSE, row.names=FALSE)
+  invisible(x)
 }
 
 

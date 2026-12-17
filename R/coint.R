@@ -178,13 +178,14 @@ coint.SL <- function(y, dim_p, type_SL=c("SL_mean", "SL_trend"), t_D=NULL){
 print.coint <- function(x, ...){
   # create table
   header_args = c("### Cointegration Rank by ", x$args_coint$method, " with ", x$args_coint$type, " ###")
-  x$args_coint = NULL
-  class(x) = NULL
-  df_table = round(as.data.frame(x), 3)
+  L.table = unclass(x)
+  L.table$args_coint = NULL
+  df_table = round(as.data.frame(L.table), 3)
     
   # print
   cat(header_args, "\n", sep="")
   print(df_table, quote=FALSE, row.names=FALSE)
+  invisible(x)
 }
 
 

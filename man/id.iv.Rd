@@ -101,7 +101,7 @@ L.idx = list(BLUE1=c(1, 11, 5, 7, 3,  9)+0.1,
              RED1 =c(4, 12, 6, 8, 2, 10)+0.1, 
              RED2 =c(1, 11, 7, 5, 3,  9)+0.1, 
              BLUE2=c(4, 12, 8, 6, 2, 10)+0.1)
-# Indexes to subset and reorder sub-plots in plot.sboot(), where 
+# Indices to subset and reorder sub-plots in plot.sboot(), where 
 # the 14 IRF-subplots in the 2D-panel are numbered as a 1D-sequence 
 # vectorized by row. '+0.1' makes sub-setting robust against 
 # truncation errors from as.integer(). In a given figure, the plots

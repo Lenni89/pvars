@@ -154,7 +154,7 @@ sboot.mb <- function(x, b.length=1, n.ahead=20, n.boot=500, n.cores=1, fix_beta=
   ### residual BB for cointegrated processes, see Jentsch et al. 2015:425, Ch.3.2
   n.block = ceiling(dim_T/b.length)  # number of blocks
   idx_t   = 1:dim_T  # restrict to original sample size via [idx_t]
-  idx_r   = 0:(dim_T-b.length)  # "in-sample" indexes to be resampled
+  idx_r   = 0:(dim_T-b.length)  # "in-sample" indices to be resampled
   idx1122 = rep(1:n.block,  each = b.length)[idx_t]  # broadcasting index for resampling
   idx1212 = rep(1:b.length, times = n.block)[idx_t]  # broadcasting index for centering
   L.star  = lapply(1:n.boot,   FUN = function(n) sample(idx_r, size=n.block, replace=TRUE)[idx1122] + idx1212)
@@ -466,8 +466,8 @@ sboot.pmb <- function(x, b.dim=c(1, 1), n.ahead=20, n.boot=500, n.cores=1, fix_b
   # ... temporal resampling
   if(b.dim[1] > 0){
     n.blockt = ceiling(dim_T/b.dim[1])  # number of temporal blocks to reach T
-    idx_rt   = 0:(dim_T-b.dim[1])  # "in-sample" indexes to be resampled
-    idx1122t = rep(1:n.blockt,  each = b.dim[1])[idx_t]  # broadcasting indexes for resampling
+    idx_rt   = 0:(dim_T-b.dim[1])  # "in-sample" indices to be resampled
+    idx1122t = rep(1:n.blockt,  each = b.dim[1])[idx_t]  # broadcasting indices for resampling
     idx1212t = rep(1:b.dim[1], times = n.blockt)[idx_t]  # ... and for centering
     
     for(n in 1:n.boot){
@@ -482,8 +482,8 @@ sboot.pmb <- function(x, b.dim=c(1, 1), n.ahead=20, n.boot=500, n.cores=1, fix_b
   # ... cross-sectional resampling
   if(b.dim[2] > 0){
     n.blocki = ceiling(dim_N/b.dim[2])  # number of cross-sectional blocks to reach N
-    idx_ri   = 0:(dim_N-1)  # "in-sample" indexes to be resampled
-    idx1122i = rep(1:n.blocki,  each = b.dim[2])[idx_i]  # broadcasting indexes for resampling
+    idx_ri   = 0:(dim_N-1)  # "in-sample" indices to be resampled
+    idx1122i = rep(1:n.blocki,  each = b.dim[2])[idx_i]  # broadcasting indices for resampling
     idx1212i = rep(1:b.dim[2], times = n.blocki)[idx_i]
     
     for(n in 1:n.boot){
@@ -497,8 +497,8 @@ sboot.pmb <- function(x, b.dim=c(1, 1), n.ahead=20, n.boot=500, n.cores=1, fix_b
   # bootstrap function
   sbootf <- function(star){
     # generate bootstrap panels
-    star_t = star[[1]]  # indexes of temporal resampling
-    star_i = star[[2]]  # indexes of cross-sectional resampling
+    star_t = star[[1]]  # indices of temporal resampling
+    star_i = star[[2]]  # indices of cross-sectional resampling
     S.data = list()     # bootstrapped panel data
     
     for(i in 1:dim_N){
@@ -783,6 +783,7 @@ print.sboot2 <- function(x, ...){
   cat("Number of iterations: ", x$nboot, "\n")
   if(!is.null(x$b_length)){
     cat("Block size: ", paste(x$b_length, collapse=" x "), "\n") }
+  invisible(x)
 }
 
 
