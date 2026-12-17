@@ -82,8 +82,17 @@ test_that("print/summary/toLatex.*() run for panel and bootstrap objects, print.
   
   # check 'pcoint' #
   expect_output(expect_identical(print(R.pcoint), R.pcoint), "Cointegration Rank")
-  expect_output(summary(R.pcoint))
+  expect_output(summary(R.pcoint), "Number of iterations:  0")
   expect_s3_class(toLatex(R.pcoint), "Latex")
+
+  # check identical summary of the mean-group cointegrating vectors under r_H0 = 2 #
+  out_pvarx  = capture.output(summary(R.pvarx))
+  out_pcoint = capture.output(summary(R.pcoint))
+  n.rows     = nrow(R.pvarx$beta) + 1  # matrix rows plus column header
+  idx_pvarx  = which(out_pvarx  == "Cointegrating vectors: ") + 1:n.rows
+  idx_pcoint = which(out_pcoint == "Cointegrating vectors under r_H0 = 2: ") + 1:n.rows
+  expect_length(c(idx_pvarx, idx_pcoint), 2*n.rows)  # both headers found once
+  expect_identical(out_pcoint[idx_pcoint], out_pvarx[idx_pvarx])
   
   # check 'pid' #
   expect_output(summary(R.pid))

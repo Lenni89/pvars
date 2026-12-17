@@ -157,6 +157,7 @@ pcoint.BR <- function(L.data, lags, type=c("Case1", "Case2", "Case3", "Case4"),
   # estimate individual VECM with homogeneous cointegrating vectors
   L.def = lapply(1:dim_N, FUN=function(i) aux_stackRRR(L.y[[i]], dim_p=L.dim_p[i], type=type, t_D1=L.t_D1[[i]], t_D2=L.t_D2[[i]]))
   L.RRR = lapply(L.def,   FUN=function(i) aux_RRR(i$Z0, i$Z1, i$Z2, via_R0_R1=TRUE))
+  names(L.RRR) = names_i  # names implicitly the rows of N x K matrix-list 'beta_H0'
   R.est = aux_2StepBR(L.RRR, r_H0=0:(dim_K-1), idx_pool=1:dim_K, n.iterations=n.iterations)
   L.alpha_oc = apply(R.est$L.alpha, MARGIN=1:2, FUN=function(alpha_ir) aux_oc(alpha_ir[[1]]), simplify=FALSE)
   L.beta_oc  = apply(R.est$L.beta,  MARGIN=1:2, FUN=function(beta_ir)  aux_oc(beta_ir[[1]][1:dim_K, , drop=FALSE]), simplify=FALSE)
@@ -185,7 +186,7 @@ pcoint.BR <- function(L.data, lags, type=c("Case1", "Case2", "Case3", "Case4"),
   dimnames(indiv$stats) = dimnames(indiv$pvals) = list(names_i,  names_H0)
   dimnames(panel$stats) = dimnames(panel$pvals) = list(names_pt, names_H0)
   
-  argues = list(method="Pooled Two-Step Estimation", type=type, n.iterations=R.est$n)
+  argues = list(method="Pooled Two-Step Estimation", type=type, n.iterations=R.est$L.iter)
   result = list(panel=panel, individual=indiv, CSD=NULL, args_pcoint=argues, beta_H0=R.est$L.beta)
   class(result) = "pcoint"
   return(result)
@@ -513,9 +514,12 @@ summary.pcoint <- function(object, ...){
   if(!is.null(object$args_pcoint$n.factors)){
     cat("Number of common factors: ", as.integer(object$args_pcoint$n.factors), "\n") }
   if(object$args_pcoint$method == "Pooled Two-Step Estimation"){
-    cat("Number of iterations: ", as.integer(object$args_pcoint$n.iterations), "\n")
-    cat("Pooled cointegrating vectors: \n")
-    print(object$beta_H0)}
+    cat("Number of iterations: ", as.integer(max(object$args_pcoint$n.iterations)), "\n")  # maximum over all r_H0
+    for(r in seq_len(dim_K-1)){  # skip r_H0=0 that has no cointegrating vectors
+      L.beta = lapply(object$beta_H0[ , r+1], FUN=function(beta) list(beta=beta, dim_K=dim_K))
+      cat("Cointegrating vectors under r_H0 = ", r, ": \n", sep="")
+      print(aux_MG(L.beta, idx_par="beta")$mean)  # mean group, as in summary.pvarx()
+    }}
   if(object$args_pcoint$method == "CAIN"){
     cat("Correction factors: ", "\n")
     print(object$CSD$rho_tilde)}

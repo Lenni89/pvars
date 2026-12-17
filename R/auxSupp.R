@@ -413,7 +413,7 @@ aux_getPAR <- function(L.varx, idx_par, idx_i=TRUE, A.fill=NA){
     # cointegrating vectors with K variables Y_{i,t-1} and heterogeneous nrow(D1)
     L.coeff = lapply(L.varx[idx_i], FUN=function(i) i[[idx_par]])
     dim_N   = length(L.coeff)  # group size
-    dim_K   = nrow(L.varx[[1]]$A)
+    dim_K   = L.varx[[1]]$dim_K
     idx_k   = 1:dim_K  # indices of the slope coefficients (without relying on names)
     names_i = if( !is.null(names(L.coeff)) ){ names(L.coeff) }else{ 1:dim_N }
     
