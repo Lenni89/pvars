@@ -17,21 +17,22 @@ test_that("OLS of the transformed model and GLS are identical in aux_GLStrend.",
   L.data = sapply(names_i, FUN=function(i) ts(ERPT[ERPT$id_i==i, names_k], start=c(1995, 1), frequency=12), simplify=FALSE)
   
   # GLSE of the deterministic term #
-  for(dim_p in 0:3){
-    R.vecm = VECM(y=L.data$France, dim_r = 2, dim_p = 4, type = "Case4", t_D1=list(t_break=89))
-    D_VAR  = aux_dummy(dim_T=R.vecm$dim_T+R.vecm$dim_p, t_break=R.vecm$t_D1$t_break, t_shift=R.vecm$t_D1$t_break, type="both")
-    #alpha_oc = if(R.vecm$dim_r==0){ diag(dim_K) }else{ R.vecm$RRR$S00inv %*% R.vecm$RRR$S01 %*% R.vecm$RRR$V[ ,(R.vecm$dim_r+1):R.vecm$dim_K] }
-    alpha_oc = MASS::Null(R.vecm$VECM$alpha)
-    R.GLSd1 = aux_GLStrend(y=L.data$France, OMEGA=R.vecm$VECM$OMEGA, A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
-    R.GLSd2 = aux_GLStrend(y=L.data$France, alpha=R.vecm$VECM$alpha, alpha_oc=alpha_oc,
-                           OMEGA=R.vecm$VECM$OMEGA, A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
+  for(dim_r in 0:3){
+    for(dim_p in 1:3){
+      R.vecm = VECM(y=L.data$France, dim_r=dim_r, dim_p=dim_p, type="Case4", t_D1=list(t_break=89))
+      D_VAR  = aux_dummy(dim_T=R.vecm$dim_T+R.vecm$dim_p, t_break=R.vecm$t_D1$t_break, t_shift=R.vecm$t_D1$t_break, type="both")
+      alpha_oc = aux_oc(R.vecm$VECM$alpha)  # I_K for r=0, unlike MASS::Null()
+      R.GLSd1 = aux_GLStrend(y=L.data$France, OMEGA=R.vecm$VECM$OMEGA, A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
+      R.GLSd2 = aux_GLStrend(y=L.data$France, alpha=R.vecm$VECM$alpha, alpha_oc=alpha_oc,
+                             OMEGA=R.vecm$VECM$OMEGA, A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
     
-    # check #
-    expect_equal(R.GLSd2$Q%*%t(R.GLSd2$Q), solve(R.vecm$VECM$OMEGA))
-    expect_equal(R.GLSd1$MU, R.GLSd2$MU)
+      # check #
+      expect_equal(R.GLSd2$Q%*%t(R.GLSd2$Q), solve(R.vecm$VECM$OMEGA))
+      expect_equal(R.GLSd1$MU, R.GLSd2$MU)
     
-    # OLSE of the deterministic term #
-    #R.GLSd1 = aux_GLStrend(y=L.data$France, OMEGA=diag(R.vecm$dim_K), A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
+      # OLSE of the deterministic term #
+      #R.GLSd1 = aux_GLStrend(y=L.data$France, OMEGA=diag(R.vecm$dim_K), A=R.vecm$A, D=D_VAR, dim_p=R.vecm$dim_p)
+    }
   }
 })
 

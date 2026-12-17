@@ -364,6 +364,13 @@ aux_rm_Dnl <- function(x, dim_p, t_D1, t_D2, MARGIN=1){
 
 # collect individual parameters in array
 aux_getPAR <- function(L.varx, idx_par, idx_i=TRUE, A.fill=NA){
+  # stack equally sized matrices into an array, also with zero columns for dim_r=0 (unlike sapply)
+  stack_array <- function(L.mat){
+    names_dim = dimnames(L.mat[[1]])
+    if(is.null(names_dim)){ names_dim = list(NULL, NULL) }
+    array(unlist(L.mat), dim=c(dim(L.mat[[1]]), length(L.mat)), dimnames=c(names_dim, list(names(L.mat))))
+  }
+
   if(idx_par %in% c("A", "GAMMA") ){
     # VAR coefficient matrices with different lag-orders and dummy effects
     if(idx_par == "A"){  # ... in levels
@@ -416,11 +423,13 @@ aux_getPAR <- function(L.varx, idx_par, idx_i=TRUE, A.fill=NA){
     L.idx_d = lapply(L.names, FUN=function(i) unique(c(idx_k, match(names_d, i))))  # indices of the coefficients
     
     # collect in array
-    result = sapply(names_i, FUN=function(i) L.coeff[[i]][L.idx_d[[i]], , drop=FALSE], simplify="array")
-    
+    L.coeff = lapply(names_i, FUN=function(i) L.coeff[[i]][L.idx_d[[i]], , drop=FALSE])
+    names(L.coeff) = if( is.character(names_i) ){ names_i }else{ NULL }
+    result = stack_array(L.coeff)
+
   }else if(idx_par == "alpha"){
     # loading matrices of equal dimensions in VECM
-    result = sapply(L.varx[idx_i], FUN=function(i) i$VECM[[idx_par]], simplify="array")
+    result = stack_array(lapply(L.varx[idx_i], FUN=function(i) i$VECM[[idx_par]]))
     
   }else{
     # parameter matrices of equal dimensions, e.g., structural impact coefficients

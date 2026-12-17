@@ -395,9 +395,12 @@ aux_LMrank <- function(R0, R1, Z1=R1, L.alpha_oc, L.beta_oc, moments){
 
 # orthogonal complement, upgraded from MASS::Null()
 aux_oc <- function(M){
-  tmp <- qr(M)
-  set <- if(tmp$rank == 0L) seq_len(max(dim(M))) else -seq_len(tmp$rank)
-  qr.Q(tmp, complete = TRUE)[, set, drop = FALSE]
+  M   = as.matrix(M)  # vectors become Kx1 matrices, names become rownames
+  tmp = qr(M)
+  set = if(tmp$rank == 0L) seq_len(nrow(M)) else -seq_len(tmp$rank)  # I_K if rank is zero
+  M_oc = qr.Q(tmp, complete=TRUE)[ , set, drop=FALSE]
+  rownames(M_oc) = rownames(M)  # preserve names of the K-dimension
+  return(M_oc)
 }
 
 

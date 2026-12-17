@@ -170,8 +170,8 @@ id.grt <- function(x, LR=NULL, SR=NULL, cov_u="OMEGA", start=NULL, max.iter=100,
   dim_T = x$dim_T  # number of observations without presample
   
   # calculate long-run multiplier matrix
-  alpha_oc = MASS::Null(x$VECM$alpha)
-  beta_oc  = MASS::Null(x$beta[1:dim_K, ])
+  alpha_oc = aux_oc(x$VECM$alpha)  # I_K for dim_r=0, unlike MASS::Null()
+  beta_oc  = aux_oc(x$beta[1:dim_K, , drop=FALSE])
   XI = aux_vec2vma(GAMMA=x$VECM$GAMMA, alpha_oc=alpha_oc, beta_oc=beta_oc, dim_p=dim_p, B=NULL, n.ahead="XI")
   
   # identify via FIML scoring algorithm

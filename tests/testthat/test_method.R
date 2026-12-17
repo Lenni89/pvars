@@ -63,8 +63,8 @@ test_that("print/summary/toLatex.*() run for panel and bootstrap objects, print.
   # create panel and bootstrap objects #
   L.vars   = lapply(L.data, FUN=function(x) vars::VAR(x, p=2, type="const"))
   R.pcoint = pcoint.BR(L.data, lags=2, type="Case4")
-  L.pvarx  = lapply(1:2, FUN=function(r) pvarx.VEC(L.data, lags=2, dim_r=r, idx_pool=1:4, type="Case4"))  # common cointegrating vectors
-  R.pvarx  = L.pvarx[[2]]
+  L.pvarx  = lapply(0:2, FUN=function(r) pvarx.VEC(L.data, lags=2, dim_r=r, idx_pool=1:4, type="Case4"))  # common cointegrating vectors
+  R.pvarx  = L.pvarx[[3]]
   R.pid    = pid.chol(L.vars)
   set.seed(23211)
   R.sboot  = sboot.mb(svars::id.chol(L.vars[[1]]), b.length=1, n.ahead=5, n.boot=5, n.cores=1)
@@ -74,9 +74,9 @@ test_that("print/summary/toLatex.*() run for panel and bootstrap objects, print.
   expect_output(summary(R.pvarx))
   
   # check common cointegrating vectors under r_H0 = r #
-  for(r in 1:2){
+  for(r in 0:2){
     for(i in 1:length(names_i)){
-      expect_equal(R.pcoint$beta_H0[[i, r+1]], L.pvarx[[r]]$L.varx[[i]]$beta)
+      expect_equal(R.pcoint$beta_H0[[i, r+1]], L.pvarx[[r+1]]$L.varx[[i]]$beta)
     }
   }
   

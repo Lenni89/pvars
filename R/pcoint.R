@@ -271,7 +271,7 @@ pcoint.SL <- function(L.data, lags, type="SL_trend", t_D=NULL, n.factors=FALSE){
       
       if(n.factors>0 & r_H0>0){
         # rotate defactored series for testing at higher cointegrating rank, from Arsova,Oersal 2018:1040
-        y_H0    = t(MASS::Null(RRR$V[1:dim_K, 0:r_H0, drop=FALSE])) %*% y  # trending series under H0
+        y_H0    = t(aux_oc(RRR$V[1:dim_K, 0:r_H0, drop=FALSE])) %*% y  # trending series under H0
         def_H0  = aux_stackRRR(y=y_H0, dim_p=dim_p, D1=R.def$D1, D2=R.def$D2)  # use the same deterministic regressors
         RRR_H0  = aux_RRR(Z0=def_H0$Z0, Z1=def_H0$Z1, Z2=def_H0$Z2)
         rank_H0 = 0  # test for no cointegration in the rotated series

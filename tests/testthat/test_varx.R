@@ -174,8 +174,8 @@ test_that("aux_vec2vma() provides the correct long-run multiplier matrix XI
     dim_T = x$dim_T  # number of observations without presample
     
     # calculate long-run multiplier matrix #
-    alpha_oc = MASS::Null(x$VECM$alpha)
-    beta_oc  = MASS::Null(x$beta[1:dim_K, ])
+    alpha_oc = aux_oc(x$VECM$alpha)
+    beta_oc  = aux_oc(x$beta[1:dim_K, , drop=FALSE])
     our_XI   = aux_vec2vma(GAMMA=x$VECM$GAMMA, alpha_oc=alpha_oc, beta_oc=beta_oc, dim_p=dim_p, n.ahead="XI")
     
     # define #

@@ -35,6 +35,31 @@ test_that("pvarx.VAR() and pvarx.VEC() return identical MG estimates under full-
 })
 
 
+test_that("pvarx.VEC() under r=0 returns the MG estimates of pvarx.VAR() on the first-differenced data", {
+  # prepare data #
+  data("PCAP")
+  names_k = c("g", "k", "l", "y")  # variable names
+  names_i = levels(PCAP$id_i)[1:3]  # country names
+  L.data  = sapply(names_i, FUN=function(i)
+    ts(PCAP[PCAP$id_i==i, names_k], start=1960, end=2019, frequency=1), simplify=FALSE)
+  dim_K = length(names_k)
+
+  # estimate #
+  R.pvar = pvarx.VAR(lapply(L.data, FUN=diff), lags=1, type="const")  # unrestricted constant, as in Case4 with zero PI
+  L.pvec = lapply(list(NULL, 1:dim_K), FUN=function(idx_pool)
+    pvarx.VEC(L.data, lags=2, dim_r=0, idx_pool=idx_pool, type="Case4"))
+
+  # check #
+  for(R.pvec in L.pvec){
+    expect_equal(dim(R.pvec$beta), c(dim_K+1, 0))
+    expect_equal(dim(R.pvec$MG_VECM$alpha$mean), c(dim_K, 0))
+    expect_equal(unname(R.pvec$MG_VECM$PI), matrix(0, nrow=dim_K, ncol=dim_K+1))
+    expect_equivalent(R.pvec$MG_VECM$GAMMA$mean, R.pvar$A)
+    expect_equivalent(R.pvec$L.varx$AUS$resid, R.pvar$L.varx$AUS$resid)
+  }
+})
+
+
 test_that("aux_pvec() and VECM() return identical RRR estimates when aux_2StepBR() and SUR-GLS are deactivated", {
   # prepare data #
   data("ERPT")

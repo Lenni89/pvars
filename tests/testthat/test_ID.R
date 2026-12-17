@@ -201,6 +201,43 @@ test_that("the impact matrix from id.grt() fulfills BB'=OMEGA in a just-identifi
 })
 
 
+test_that("id.grt() and pid.grt() treat all K shocks as permanent under r=0 
+          and reproduce the Blanchard-Quah and Cholesky decompositions", {
+  tolerant = 1e-05
+  
+  # prepare data and estimate #
+  data("PCAP")
+  names_k = c("g", "k", "l", "y")  # variable names
+  data_i  = ts(PCAP[PCAP$id_i=="DEU", names_k], start=1960, end=2019, frequency=1)
+  dim_K   = length(names_k)
+  R.vecm = VECM(y=data_i, dim_p=2, dim_r=0, type="Case4")
+  
+  # identify under recursive long-run effects, corresponding to "Blanchard-Quah" #
+  LR = matrix(NA, nrow=dim_K, ncol=dim_K); LR[upper.tri(LR)] = 0  # recursive long-run effects
+  SR = matrix(NA, nrow=dim_K, ncol=dim_K)  # no short-run restrictions
+  set.seed(2489); R.grt  = id.grt(R.vecm, LR=LR, SR=SR)  # same random start values for both optimizations
+  set.seed(2489); R.pgrt = pid.grt(list(DEU=R.vecm), LR=LR, SR=SR)
+  
+  # check with alpha_oc = beta_oc = I_K, i.e. XI = (I_K - GAMMA_1)^{-1} #
+  GAMMA_1 = R.vecm$VECM$GAMMA[ , paste0(names_k, ".l1")]
+  XI = solve(diag(dim_K) - GAMMA_1)
+  expect_equivalent(R.grt$LR, t(chol(XI %*% R.vecm$OMEGA %*% t(XI))), tolerance=tolerant)
+  expect_equivalent(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant)
+  expect_equal(R.pgrt$B, R.grt$B)
+  
+  # identify under recursive short-run effects, corresponding to "Cholesky" #
+  SR = matrix(NA, nrow=dim_K, ncol=dim_K); SR[upper.tri(SR)] = 0  # recursive short-run effects
+  LR = matrix(NA, nrow=dim_K, ncol=dim_K)  # no long-run restrictions
+  set.seed(2489); R.grt  = id.grt(R.vecm, LR=LR, SR=SR)
+  set.seed(2489); R.pgrt = pid.grt(list(DEU=R.vecm), LR=LR, SR=SR)
+  
+  # check with Cholesky decomposition of OMEGA #
+  expect_equivalent(R.grt$B, t(chol(R.vecm$OMEGA)), tolerance=tolerant)
+  expect_equivalent(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant)
+  expect_equal(R.pgrt$B, R.grt$B)
+})
+
+
 test_that("VECM(), id.grt(), and pid.grt() can reproduce the basic example from vars package under r=1 and N=1", {
   # prepare data #
   library(vars)
