@@ -201,3 +201,38 @@ test_that("aux_vec2vma() provides the correct long-run multiplier matrix XI
 })
 
 
+
+
+test_that("aux_con2var() and aux_con2vec() with aux_vec2var() provide the same 
+          full-system VAR from partial and marginal model at different lag-orders.", {
+  # prepare data #
+  set.seed(1)
+  names_k = c("y1", "y2", "y3")  # endogenous variables
+  names_l = c("x1", "x2")  # weakly exogenous variables
+  data_i  = apply(matrix(rnorm(100*5), nrow=100, ncol=5), MARGIN=2, FUN=cumsum)
+  colnames(data_i) = c(names_k, names_l)
+  y = data_i[ , names_k, drop=FALSE]
+  x = data_i[ , names_l, drop=FALSE]
+  
+  for(type in c("Case1", "Case3")){
+    for(dim_p in 1:3){
+      for(dim_q in 1:3){
+        # ... via conditional VECM in full rank, where RRR equals OLS #
+        R.vecm = VECM(y=y, dim_p=dim_p, x=x, dim_q=dim_q, dim_r=length(names_k), type=type)
+        
+        # ... via conditional VAR and marginal VAR in levels #
+        type_A = switch(type, "Case1"="none", "Case3"="const")
+        VAR_c  = aux_VARX(y=t(y), dim_p=dim_p, x=t(x), dim_q=dim_q, type=type_A)
+        VAR_x  = R.vecm$MARGINAL$VECM
+        VAR_x$A = aux_vec2var(PI=VAR_x$PI, GAMMA=VAR_x$GAMMA, dim_p=dim_q)$A
+        R.con2var = aux_con2var(VAR_c=VAR_c, dim_p=dim_p, VAR_x=VAR_x, dim_q=dim_q)
+        
+        # check algebraic equivalence, which holds for any data (DGP only needs to be well-conditioned) #
+        expect_equal(R.con2var$A, R.vecm$A)
+        expect_equivalent(R.con2var$resid, R.vecm$resid)
+        expect_equal(R.con2var$OMEGA, R.vecm$OMEGA)
+        expect_equal(R.con2var$SIGMA, R.vecm$SIGMA)
+      }
+    }
+  }
+})

@@ -477,41 +477,42 @@ aux_con2var <- function(VAR_c, dim_p, VAR_x, dim_q){
   dim_L  = nrow(resid_x)  # number of exogenous variables
   dim_T  = min(ncol(resid_c), ncol(resid_x))  # number of observations without overall presample
   dim_pq = max(dim_p, dim_q)  # overall lag-order
-  dim_n  = ncol(A_xx)- dim_L*dim_q  # number of deterministic regressors
-  dim_nc = ncol(A_c) - dim_K*dim_p - dim_L*dim_q
+  dim_n  = ncol(A_xx)- dim_L*dim_q  # number of deterministic regressors in the marginal model with lags 1,...,q of x
+  dim_nc = ncol(A_c) - dim_K*dim_p - dim_L*(dim_q+1)  # ... in the partial model with lags 0,...,q of x
   if(dim_n != dim_nc){ warning("Deterministic regressors must be the same in partial and marginal mode") }
-  
+
   idx_k    = 1:dim_K
   idx_l    = 1:dim_L + dim_K
   idx_dtr  = 0:dim_n  # index for deterministic term in both models
   idx_tx   = 1:dim_T + (dim_pq-dim_q)  # index for periods in the marginal model belonging to the overall total sample
   idx_x.l0 = dim_n + dim_K*dim_p + 1:dim_L  # index for the coefficients of instantaneous effects
-  
+
   # rearrange lagged and deterministic effects
+  ### columns of A_c are [D, y.l1,...,y.lp, x.l0,...,x.lq] and of A_xx are [D, x.l1,...,x.lq], see aux_stack()
   A_x = A_xx[ , idx_dtr, drop=FALSE]
   A_y = A_c[  , idx_dtr, drop=FALSE]
-  Null_LK = matrix(0, nrow=dim_L, ncol=dim_K) # Under strong exogeneity, effects of y on x are A_xyj = 0.
-  for(j in 2:dim_pq){  # order according to lag-structure of first-difference regressors
-    idx_xxj = dim_n + (j-2)*dim_L + 1:dim_L
-    idx_yyj = dim_n + (j-2)*dim_K + 1:dim_K
-    idx_yxj = idx_xxj + (dim_p-1)*dim_K + dim_L
+  Null_LK = matrix(0, nrow=dim_L, ncol=dim_K)  # Under strong exogeneity, effects of y on x are A_xyj = 0.
+  for(j in 1:dim_pq){  # order according to lag-structure of the full-system VAR
     if(j > dim_p){
-      A_xxj = A_xx[ , idx_xxj, drop=FALSE]
-      A_yxj = A_c[  , idx_yxj, drop=FALSE]
       A_yyj = matrix(0, nrow=dim_K, ncol=dim_K)
-    }else if(j > dim_q){
-      names_yxj = paste0(names_l, ".l", j-1)
-      A_xxj = matrix(0, nrow=dim_L, ncol=dim_L)
-      A_yxj = matrix(0, nrow=dim_K, ncol=dim_L, dimnames=list(NULL, names_yxj))
-      A_yyj = A_c[ , idx_yyj, drop=FALSE]
     }else{
+      idx_yyj = dim_n + (j-1)*dim_K + 1:dim_K
+      A_yyj = A_c[ , idx_yyj, drop=FALSE]
+    }
+    if(j > dim_q){
+      A_xxj = matrix(0, nrow=dim_L, ncol=dim_L)
+      A_yxj = matrix(0, nrow=dim_K, ncol=dim_L)
+    }else{
+      idx_xxj = dim_n + (j-1)*dim_L + 1:dim_L
+      idx_yxj = idx_x.l0 + j*dim_L
       A_xxj = A_xx[ , idx_xxj, drop=FALSE]
       A_yxj = A_c[  , idx_yxj, drop=FALSE]
-      A_yyj = A_c[  , idx_yyj, drop=FALSE]
     }
     A_x = cbind(A_x, Null_LK, A_xxj)
     A_y = cbind(A_y, A_yyj,   A_yxj)
   }
+  names_slp = c(sapply(1:dim_pq, FUN=function(j) paste0(c(names_k, names_l), ".l", j)))
+  colnames(A_x) = colnames(A_y) = c(colnames(A_c)[idx_dtr], names_slp)
   
   # transform using partial and marginal model
   LAMBDA  = A_c[ , idx_x.l0, drop=FALSE]  # coefficient matrix (KxL) for instantaneous effects from x to y
