@@ -34,14 +34,14 @@ test_that("the residual diagnostics reproduce example from vars package", {
   our_seri = test.serial(u=resids, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))])
   
   # check #
-  expect_equivalent(our_norm, vars_norm, tolerance=tolerant)
-  expect_equivalent(our_arch, vars_arch, tolerance=tolerant)
-  expect_equivalent(our_seri, vars_seri, tolerance=tolerant)
+  expect_equal(our_norm, vars_norm, tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(our_arch, vars_arch, tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(our_seri, vars_seri, tolerance=tolerant, ignore_attr=TRUE)
   
   # compare test statistics of exported functions of vars and pvars #
   our_norm  = rboot.normality(var.2c, n.boot=5)$stats[ , "MULTI"]
   vars_norm = sapply(R.norm$jb.mul, function(x) x$statistic)
-  expect_equivalent(our_norm, vars_norm)
+  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
   
   # pvars package: p-values from univariate tests #
   # our_unorm = apply(resids, MARGIN=2, FUN=function(x) test.normality(u=x))
@@ -94,7 +94,7 @@ test_that("id.iv(S2='MR') can reproduce the point estimates of 'PCIT' in Jentsch
     RGDP  = c(1.3, 0.4),
     DEBT  = c(NA,   NA))
   idx_na = is.na(their_B)
-  expect_equivalent(our_B[!idx_na], their_B[!idx_na], tolerance=tolerant)
+  expect_equal(our_B[!idx_na], their_B[!idx_na], tolerance=tolerant, ignore_attr=TRUE)
   ### cbind(unname(our_B[!idx_na]), unname(their_B[!idx_na]))
   
   # estimate and identify under ordering "red" in Fig.1 and 2 #
@@ -115,7 +115,7 @@ test_that("id.iv(S2='MR') can reproduce the point estimates of 'PCIT' in Jentsch
     RGDP  = c(0.3, 1.4),
     DEBT  = c(NA,   NA))
   idx_na = is.na(their_B)
-  expect_equivalent(our_B[!idx_na], their_B[!idx_na], tolerance=tolerant)
+  expect_equal(our_B[!idx_na], their_B[!idx_na], tolerance=tolerant, ignore_attr=TRUE)
   ### cbind(unname(our_B[!idx_na]), unname(their_B[!idx_na]))
 })
 
@@ -196,8 +196,8 @@ test_that("the impact matrix from id.grt() fulfills BB'=OMEGA in a just-identifi
   B = unname(R.svec$B)
   vecm_OMEGA = unname(R.vecm$VECM$OMEGA)
   svec_OMEGA = unname(R.svec$OMEGA)
-  expect_equivalent(B%*%t(B), vecm_OMEGA)
-  expect_equivalent(B%*%t(B), svec_OMEGA)
+  expect_equal(B%*%t(B), vecm_OMEGA, ignore_attr=TRUE)
+  expect_equal(B%*%t(B), svec_OMEGA, ignore_attr=TRUE)
 })
 
 
@@ -221,8 +221,8 @@ test_that("id.grt() and pid.grt() treat all K shocks as permanent under r=0
   # check with alpha_oc = beta_oc = I_K, i.e. XI = (I_K - GAMMA_1)^{-1} #
   GAMMA_1 = R.vecm$VECM$GAMMA[ , paste0(names_k, ".l1")]
   XI = solve(diag(dim_K) - GAMMA_1)
-  expect_equivalent(R.grt$LR, t(chol(XI %*% R.vecm$OMEGA %*% t(XI))), tolerance=tolerant)
-  expect_equivalent(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant)
+  expect_equal(R.grt$LR, t(chol(XI %*% R.vecm$OMEGA %*% t(XI))), tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant, ignore_attr=TRUE)
   expect_equal(R.pgrt$B, R.grt$B)
   
   # identify under recursive short-run effects, corresponding to "Cholesky" #
@@ -232,8 +232,8 @@ test_that("id.grt() and pid.grt() treat all K shocks as permanent under r=0
   set.seed(2489); R.pgrt = pid.grt(list(DEU=R.vecm), LR=LR, SR=SR)
   
   # check with Cholesky decomposition of OMEGA #
-  expect_equivalent(R.grt$B, t(chol(R.vecm$OMEGA)), tolerance=tolerant)
-  expect_equivalent(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant)
+  expect_equal(R.grt$B, t(chol(R.vecm$OMEGA)), tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant, ignore_attr=TRUE)
   expect_equal(R.pgrt$B, R.grt$B)
 })
 
@@ -346,7 +346,7 @@ test_that("aux_sico() returns the correct permutation with names", {
     B.sico = mat_B[ , R.sico$idx_co, drop=FALSE] * mat_si
     
     # check #
-    expect_equivalent(R.sico$B, B.sico)
+    expect_equal(R.sico$B, B.sico, ignore_attr=TRUE)
     expect_equal(colnames(R.sico$B), names_s[1:dim_S])
     expect_equal(colnames(R.sico$mat_perm), names_s[1:dim_S])
   }

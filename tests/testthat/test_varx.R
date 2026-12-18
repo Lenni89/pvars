@@ -55,7 +55,7 @@ test_that("VECM() can reproduce basic examples from urca package
     # check via residuals #
     our_VECM  = R.vecm$resid
     urca_VECM = t(R.vars$resid)
-    expect_equivalent(our_VECM, urca_VECM, tolerance = tolerant_u)
+    expect_equal(our_VECM, urca_VECM, tolerance = tolerant_u, ignore_attr=TRUE)
     
     # perform LR-test on weak exogeneity in conditional VECM #
     DA    = diag(dim_K)[ ,-4, drop=FALSE]  ### matrix(c(1,0,0,0), c(4,1))
@@ -85,7 +85,7 @@ test_that("VECM() can reproduce basic examples from urca package
   # check via residuals #
   our_VECM_D2  = R.vecm_D2$resid
   urca_VECM_D2 = t(R.vars_D2$resid)
-  expect_equivalent(our_VECM_D2, urca_VECM_D2, tolerance = tolerant_u)
+  expect_equal(our_VECM_D2, urca_VECM_D2, tolerance = tolerant_u, ignore_attr=TRUE)
 })
 
 
@@ -120,12 +120,12 @@ test_that("auxVAR modules can reproduce OLS examples from vars package.", {
     our_resid  = R.varx$resid
     varx_resid = as.varx(R.vars)$resid  # coerce the VAR to varx object first
     vars_resid = t(resid(R.vars))
-    expect_equivalent(our_resid, vars_resid)
-    expect_equivalent(our_resid, varx_resid)
+    expect_equal(our_resid, vars_resid, ignore_attr=TRUE)
+    expect_equal(our_resid, varx_resid, ignore_attr=TRUE)
     
     our_slp  = R.varx$A[ , c(names_slp, "prod.l0"), drop=FALSE]
     vars_slp = t(sapply(R.vars$varresult, FUN = function(k) k$coefficients))[ , c(names_slp, "prod")]
-    expect_equivalent(our_slp, vars_slp)  # Differing base season has no effect on slope coefficients!
+    expect_equal(our_slp, vars_slp, ignore_attr=TRUE)  # Differing base season has no effect on slope coefficients!
   }
   
   # roots of the companion matrix #
@@ -152,8 +152,8 @@ test_that("auxVAR modules can reproduce OLS examples from vars package.", {
   
   ours   = list(selection=R.selection, criteria=R.criteria)
   theirs = vars::VARselect(y=Canada, lag.max=4, type="const")
-  expect_equivalent(ours$selection, theirs$selection)
-  expect_equivalent(ours$criteria,  theirs$criteria)
+  expect_equal(ours$selection, theirs$selection, ignore_attr=TRUE)
+  expect_equal(ours$criteria,  theirs$criteria, ignore_attr=TRUE)
 })
 
 
@@ -196,7 +196,7 @@ test_that("aux_vec2vma() provides the correct long-run multiplier matrix XI
     vars_Xi <- beta.orth %*% solve(t(alpha.orth) %*% (IK - Gamma) %*% beta.orth) %*% t(alpha.orth)  
     
     # check #
-    expect_equivalent(our_XI, vars_Xi, tolerance = tolerant)
+    expect_equal(our_XI, vars_Xi, tolerance = tolerant, ignore_attr=TRUE)
   }
 })
 
@@ -229,7 +229,7 @@ test_that("aux_con2var() and aux_con2vec() with aux_vec2var() provide the same
         
         # check algebraic equivalence, which holds for any data (DGP only needs to be well-conditioned) #
         expect_equal(R.con2var$A, R.vecm$A)
-        expect_equivalent(R.con2var$resid, R.vecm$resid)
+        expect_equal(R.con2var$resid, R.vecm$resid)
         expect_equal(R.con2var$OMEGA, R.vecm$OMEGA)
         expect_equal(R.con2var$SIGMA, R.vecm$SIGMA)
       }

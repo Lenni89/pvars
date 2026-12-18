@@ -47,7 +47,7 @@ test_that("irf.*(), fevd.*(), and hd.exact() provide the same results for 'svars
   ### Note that irf.svars (version 1.3.8) produces IRF over the interval [0, n.ahead-1]!
   idx_row = 1:n.ahead
   expect_equal(R.svars$B, R.pid$L.varx[[1]]$B)
-  expect_equivalent(R.fevd_svars, R.fevd_varx)
+  expect_equal(R.fevd_svars, R.fevd_varx, ignore_attr=TRUE)
   expect_equal(R.irf_svars$irf[idx_row, ], R.irf_pid$irf[idx_row, ])
   expect_equal(R.irf_varx, R.irf_pid)
   expect_equal(R.irf_pid,  R.irf_pid_L)
@@ -121,7 +121,7 @@ test_that("PP.*() provide the same persistence profiles for objects of class 'va
   R.pps_vars = PP.system(R.vars,   n.ahead = n.ahead)
   
   # check #
-  expect_equivalent(R.vecm$resid, t(R.vars$resid))
+  expect_equal(R.vecm$resid, t(R.vars$resid), ignore_attr=TRUE)
   expect_equal(R.ppv_varx, R.ppv_vars, tolerance=tolerant)
   expect_equal(R.pps_varx, R.pps_vars, tolerance=tolerant)
 })
@@ -190,12 +190,12 @@ test_that("speci.VAR() can reproduce basic examples from vars and urca package."
   ### has no original results to replicate and test against.
   
   # check #
-  expect_equivalent(R.speci$selection[2,2], R.urca@bp)
+  expect_equal(R.speci$selection[2,2], R.urca@bp)
   ### expect_equal(rev(R.coint$stats_TR),       R.urca@teststat)
   ### Trace statistics are not equal because cajolst() uses just OLS-detrending,
   ### ... while coint.SL() uses GLS-detrending ('urca' version 1.3-4).
-  expect_equivalent(t(R.spec_ic$df[ ,-1]),  R.vars_ic$criteria)
-  expect_equivalent(R.spec_ic$selection,    R.vars_ic$selection)
+  expect_equal(t(R.spec_ic$df[ ,-1]),  R.vars_ic$criteria,  ignore_attr=TRUE)
+  expect_equal(R.spec_ic$selection,    R.vars_ic$selection, ignore_attr=TRUE)
   
   # test the stops and warnings #
   R.vars_none = VAR(sjd, type="none", p=1, season=4)

@@ -46,7 +46,7 @@ Suggests:
     knitr,
     plm,
     RColorBrewer,
-    testthat (>= 2.1.0),
+    testthat (>= 3.0.0),
     tikzDevice,
     urca
 Encoding: UTF-8
@@ -54,3 +54,4 @@ LazyData: TRUE
 VignetteBuilder: knitr
 NeedsCompilation: no
 Config/roxygen2/version: 8.1.2
+Config/testthat/edition: 3

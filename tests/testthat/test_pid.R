@@ -49,9 +49,9 @@ test_that("pid.dc(c('pool','indiv')) can reproduce the id.dc() example from svar
   
   # check #
   R.svar$B = aux_sico(R.svar$B)$B
-  expect_equivalent(R.svar$B, R.indi$B, tolerance=5e-05)  # identical on Linux Ubuntu (22.04)
-  expect_equivalent(R.svar$B, R.pool$B, tolerance=5e-05)  # win-builder needs higher tolerance than other platforms
-  expect_equivalent(R.eps, R.pool$eps)  
+  expect_equal(R.svar$B, R.indi$B, tolerance=5e-05, ignore_attr=TRUE)  # identical on Linux Ubuntu (22.04)
+  expect_equal(R.svar$B, R.pool$B, tolerance=5e-05, ignore_attr=TRUE)  # win-builder needs higher tolerance than other platforms
+  expect_equal(R.eps, R.pool$eps, ignore_attr=TRUE)  
   ### View(R.eps - R.pool$eps)  # small rounding errors lead to slightly different rotation angles
 })
 
@@ -73,8 +73,8 @@ test_that("pid.cvm(c('pool','indiv')) can reproduce the id.cvm() example from sv
   
   # check #
   R.svar$B = aux_sico(R.svar$B)$B
-  expect_equivalent(R.svar$B, R.indi$B)
-  expect_equivalent(R.svar$B, R.pool$B)
+  expect_equal(R.svar$B, R.indi$B, ignore_attr=TRUE)
+  expect_equal(R.svar$B, R.pool$B, ignore_attr=TRUE)
 })
 
 
@@ -138,8 +138,8 @@ test_that("aux_UGroup() and aux_UPool() provide whitened residuals", {
   our_UGroup = t(R.group$eps) %*% (R.group$eps) / nrow(R.group$eps)
   our_UPool  = t(R.pool$eps)  %*% (R.pool$eps)  / nrow(R.pool$eps) 
   ### Do not correct for degrees-of-freedom when using MLE covariance matrix.
-  expect_equivalent(our_UGroup, diag(dim_K))
-  expect_equivalent(our_UPool,  diag(dim_K))
+  expect_equal(our_UGroup, diag(dim_K), ignore_attr=TRUE)
+  expect_equal(our_UPool,  diag(dim_K), ignore_attr=TRUE)
 })
 
 

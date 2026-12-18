@@ -54,8 +54,8 @@ test_that("pvarx.VEC() under r=0 returns the MG estimates of pvarx.VAR() on the 
     expect_equal(dim(R.pvec$beta), c(dim_K+1, 0))
     expect_equal(dim(R.pvec$MG_VECM$alpha$mean), c(dim_K, 0))
     expect_equal(unname(R.pvec$MG_VECM$PI), matrix(0, nrow=dim_K, ncol=dim_K+1))
-    expect_equivalent(R.pvec$MG_VECM$GAMMA$mean, R.pvar$A)
-    expect_equivalent(R.pvec$L.varx$AUS$resid, R.pvar$L.varx$AUS$resid)
+    expect_equal(R.pvec$MG_VECM$GAMMA$mean, R.pvar$A)
+    expect_equal(R.pvec$L.varx$AUS$resid, R.pvar$L.varx$AUS$resid)
   }
 })
 
@@ -106,7 +106,7 @@ test_that("aux_pvar() and aux_VARX() return identical OLS estimates when SUR-GLS
   
   # check #
   for(i in names_i){ R.est$L.varx[[i]]$B = NULL }  # not considered
-  expect_equivalent(R.est$L.varx, L.var)
+  expect_equal(R.est$L.varx, L.var, ignore_attr=TRUE)
 })
 
 

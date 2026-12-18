@@ -50,7 +50,7 @@ test_that("ptest.CAIN() can reproduce Oersal,Arsova 2016:22, Tab.7/8", {
   
   ours   = ptest.CAIN(TSL0_pvals, dim_K=3, rho_eps=rho_eps, r_H0=0:1)
   theirs = c(r0=-0.85, r1=NA, r2=NA)
-  expect_equivalent(t(ours$stats)["CAIN", 1], theirs[1], tolerance = 0.015)
+  expect_equal(t(ours$stats)["CAIN", 1], theirs[1], tolerance = 0.015, ignore_attr=TRUE)
   
   ### Oersal,Arsova 2016:22, Tab.7.5/8 ###
   TSL5_pvals = rbind(
@@ -115,7 +115,7 @@ test_that("speci.factors() and aux_ComFact() based on EVD and SVD are identical 
   
   # Onatski (2010) ED criterion for Oersal,Arsova 2017:67, Ch.5 #
   speci_lvl = speci.factors(L.data, k_max=20, n.iterations=6)
-  expect_equivalent(speci_lvl$selection[[2]]["ED"], 8)
+  expect_equal(speci_lvl$selection[[2]]["ED"], 8, ignore_attr=TRUE)
   
   # identity between speci.factors() with selected data transformation and aux_ComFact() #
   speci_diff = speci.factors(L.data, k_max=20, n.iterations=6, differenced=TRUE, centered=TRUE, scaled=TRUE, n.factors=8)
