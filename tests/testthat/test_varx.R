@@ -133,7 +133,7 @@ test_that("auxVAR modules can reproduce OLS examples from vars package.", {
   vars_root = vars::roots(var.2c)
   R.compani = aux_var2companion(A=do.call("cbind", Acoef(var.2c)), dim_p=var.2c$p)
   our_root  = Mod(eigen( R.compani )$values)
-  expect_equal(our_root, vars_root, tolerance = tolerant)
+  expect_equal(our_root, vars_root)
   
   # ordinary information criteria #
   R.criteria = NULL

@@ -182,22 +182,13 @@ test.arch <- function(u, lag.h){
   u.sq = apply(u, MARGIN=2, FUN=function(x) (x%*%t(x))[vech])  # squared residual vectors
   if(dim_K==1){u.sq = t(u.sq)}
   
-  # auxiliary VAR models for u.sq_t, from Luetkepohl 2005:70
-  Y = u.sq[ , -(1:lag.h), drop=FALSE]
-  dim_T = ncol(Y)  # number of time periods without presample
-  
-  Zh = aux_stack(u.sq, dim_p=lag.h, D=rep(1, dim_T))
-  Bh = Y%*%t(Zh) %*% solve(Zh%*%t(Zh)) # OLS estimation of VAR(h) model
-  eh = Y - Bh%*%Zh    # residuals of VAR(h)
-  eh.cov = cov(t(eh)) # covariance matrix
-  
-  Z0 = t(rep(1, dim_T))
-  B0 = Y%*%t(Z0) %*% solve(Z0%*%t(Z0))  # OLS estimation of VAR(0) model
-  e0 = Y - B0%*%Z0    # residuals of VAR(0)
-  e0.cov = cov(t(e0)) # covariance matrix
+  # auxiliary VAR models for u.sq_t
+  R.varh = aux_VARX(y=u.sq, dim_p=lag.h, type="const", method="qr")  # VAR(h) model
+  R.var0 = aux_VARX(y=R.varh$Y, dim_p=0, type="const", method="qr")  # VAR(0) model on the same sample
+  dim_T  = R.varh$dim_T  # number of time periods without presample
   
   # LM-test
-  TR = sum(diag(eh.cov %*% solve(e0.cov))) # trace of covariance product
+  TR = sum(diag( R.varh$OMEGA %*% solve(R.var0$OMEGA) )) # trace of covariance product, cov-denominators cancel
   LM = 0.5*dim_T*dim_K*(dim_K+1) - dim_T*TR
   p.value = 1-pchisq(LM, df=lag.h*dim_K^2*(dim_K+1)^2/4)
   
@@ -216,21 +207,11 @@ test.serial <- function(u, lag.h, x){
   dim_K = nrow(u)  # number of endogenous variables to consider
   dim_T = ncol(u)  # number of vectors in time series
   
-  # auxiliary VAR models for u_t, from Luetkepohl 2005:70
-  Y = u
-  Z = x
-  for(i in 1:lag.h){
-    u.i = u[ , 1:(dim_T-i), drop=FALSE]
-    u.i = cbind(matrix(0, ncol=i, nrow=dim_K), u.i)
-    Z   = rbind(Z, u.i)
-  }
-  B = Y%*%t(Z) %*% solve(Z%*%t(Z))  # OLS estimation of unrestricted model
-  e = Y - B%*%Z             # residuals of unrestricted model
-  e.cov = e%*%t(e)/dim_T    # MLE covariance matrix
-  
-  BR = Y%*%t(x) %*% solve(x%*%t(x))  # OLS estimation of restricted model
-  eR = Y - BR%*%x           # residuals of restricted model
-  R.cov = eR%*%t(eR)/dim_T  # MLE covariance matrix
+  # auxiliary VAR models for u_t
+  u0 = cbind(matrix(0, nrow=dim_K,   ncol=lag.h), u)  # add zero presample for the lagged residuals
+  x0 = cbind(matrix(0, nrow=nrow(x), ncol=lag.h), x)  # aligne with u0, presample removed in aux_stack()
+  e.cov = aux_VARX(y=u0, dim_p=lag.h, D=x0, method="qr")$OMEGA  # MLE covariance matrix of unrestricted model
+  R.cov = aux_VARX(y=u,  dim_p=0,     D=x,  method="qr")$OMEGA  # MLE covariance matrix of restricted model
   
   # Breusch-Godfrey LM-test
   TR = sum(diag(solve(R.cov) %*% e.cov))  # trace of covariances' product
@@ -246,10 +227,10 @@ test.serial <- function(u, lag.h, x){
   N = dim_T - n - m - 0.5*(dim_K-m+1)
   #R2r = 1 - det(e.cov)/det(R.cov)
   #LMF = (1-(1-R2r)^(1/r))/(1-R2r)^(1/r) * (N*r - q )/(dim_K*m)
-  #p.value_LMF = 1-pf(LMF, df1=lag.h*dim_K^2, df2=floor(N*r-q))
+  #p.value_LMF = 1-pf(LMF, df1=lag.h*dim_K^2, df2=floor(N*r-q))  # as in vars:::.bgserial(), rounded df2 as for F-tables
   R = det(R.cov)/det(e.cov)
   LMF = (R^(1/r)-1) * (N*r - q)/(dim_K*m)
-  p.value_LMF = 1-pf(LMF, df1=lag.h*dim_K^2, df2=N*r-q)
+  p.value_LMF = 1-pf(LMF, df1=lag.h*dim_K^2, df2=N*r-q)  # unrounded df2 from Rao's F-approximation, unlike vars
   
   # return result
   result = c(p.value_LM, p.value_LMF)

@@ -10,8 +10,6 @@
 
 
 test_that("the residual diagnostics reproduce example from vars package", {
-  tolerant = 0.0001  # for comparing p-values
-  
   # VAR model #
   library("vars")
   data(Canada)
@@ -34,9 +32,10 @@ test_that("the residual diagnostics reproduce example from vars package", {
   our_seri = test.serial(u=resids, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))])
   
   # check #
-  expect_equal(our_norm, vars_norm, tolerance=tolerant, ignore_attr=TRUE)
-  expect_equal(our_arch, vars_arch, tolerance=tolerant, ignore_attr=TRUE)
-  expect_equal(our_seri, vars_seri, tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
+  expect_equal(our_arch, vars_arch, ignore_attr=TRUE)
+  expect_equal(our_seri[1], vars_seri[1], ignore_attr=TRUE)  # BG test
+  expect_equal(our_seri[2], vars_seri[2], ignore_attr=TRUE, tolerance=5e-3)  # ES test, vars rounds df2 = floor(N*r - q), pvars does not
   
   # compare test statistics of exported functions of vars and pvars #
   our_norm  = rboot.normality(var.2c, n.boot=5)$stats[ , "MULTI"]
@@ -222,7 +221,7 @@ test_that("id.grt() and pid.grt() treat all K shocks as permanent under r=0
   GAMMA_1 = R.vecm$VECM$GAMMA[ , paste0(names_k, ".l1")]
   XI = solve(diag(dim_K) - GAMMA_1)
   expect_equal(R.grt$LR, t(chol(XI %*% R.vecm$OMEGA %*% t(XI))), tolerance=tolerant, ignore_attr=TRUE)
-  expect_equal(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(R.grt$LR, XI %*% R.grt$B, ignore_attr=TRUE)
   expect_equal(R.pgrt$B, R.grt$B)
   
   # identify under recursive short-run effects, corresponding to "Cholesky" #
@@ -233,7 +232,7 @@ test_that("id.grt() and pid.grt() treat all K shocks as permanent under r=0
   
   # check with Cholesky decomposition of OMEGA #
   expect_equal(R.grt$B, t(chol(R.vecm$OMEGA)), tolerance=tolerant, ignore_attr=TRUE)
-  expect_equal(R.grt$LR, XI %*% R.grt$B, tolerance=tolerant, ignore_attr=TRUE)
+  expect_equal(R.grt$LR, XI %*% R.grt$B, ignore_attr=TRUE)
   expect_equal(R.pgrt$B, R.grt$B)
 })
 
