@@ -217,9 +217,13 @@ aux_check <- function(x, type_arg, dim_N=NULL, names_i=NULL, tr=FALSE){
     
   # check specification argument for period-specific deterministic regressors
   }else if(type_arg %in% c("t_D", "t_D1", "t_D2")){
+    is_indiv = is.list(x) && !inherits(x, "t_D") && length(x) > 0 &&
+      all(sapply(x, FUN=function(x_i) is.null(x_i) || is.list(x_i)))  # list of N individual lists
     if(is.null(x)){
       result = replicate(dim_N, list(), simplify=FALSE)
-    }else if(length(x) == dim_N){
+    }else if(is_indiv && length(x) != dim_N){
+      stop("Argument '", type_arg, "' must be either a single list or a list of N individual lists.")
+    }else if(is_indiv){
       result = lapply(x, FUN=function(x_i) as.t_D(x_i))
     }else{
       t_D    = as.t_D(x)  # check once, warn once

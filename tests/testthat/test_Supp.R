@@ -160,6 +160,16 @@ test_that("aux_check() warns or stops in case of incorrect arguments", {
   expect_warning(pcoint.CAIN(L.data, lags=2, type="SL_trend", t_D=t_DF),
                  "Unrecognized elements in 't_D' have been removed: t_error")
   expect_equal(suppressWarnings(as.t_D(t_DF)), as.t_D(list(t_impulse=20)))  # keeps recognized elements only
+
+  # test the distinction of common and individual 't_D' by structure, not by length #
+  t_Dc   = list(t_break=89, t_shift=50)  # common 't_D' with as many elements as individuals
+  R.t_Dc = aux_check(t_Dc, "t_D", dim_N=2, names_i=c("A", "B"))
+  L.t_D  = list(A=list(t_break=89), B=list(t_shift=50))  # individual 't_D'
+  R.t_Di = aux_check(L.t_D, "t_D", dim_N=2, names_i=c("A", "B"))
+  expect_equal(R.t_Dc, list(A=as.t_D(t_Dc), B=as.t_D(t_Dc)))
+  expect_equal(R.t_Di, list(A=as.t_D(L.t_D$A), B=as.t_D(L.t_D$B)))
+  expect_error(aux_check(L.t_D, "t_D", dim_N=3, names_i=c("A", "B", "C")),
+               "Argument 't_D' must be either a single list or a list of N individual lists.")
 })
 
 
