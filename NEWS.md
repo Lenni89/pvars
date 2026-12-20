@@ -23,6 +23,10 @@ less than 100% even under full identification. In accordance with **vars** and
 **svars**, over-identified SVAR models are decomposed by their model-implied 
 forecast error variance, too. Under partial identification, `fevd.varx` uses the 
 covariance matrix `cov_u` that has been used for the identification of `B`.
+* `as.t_D` now removes unrecognized elements from the list `t_D` and keeps the 
+recognized ones, as announced by its warning. Previously, it kept the 
+unrecognized elements only, such that a misspelled name, e.g. `t_breaks`, and 
+dropped all correctly specified period-specific deterministic regressors.
 
 ### Features: 
 * `id.grt` and `pid.grt` now allow selecting the residual covariance matrix via 

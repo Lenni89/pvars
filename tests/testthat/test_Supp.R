@@ -159,6 +159,7 @@ test_that("aux_check() warns or stops in case of incorrect arguments", {
                  "The factor estimation by PCA ignores period-specific deterministic regressors.")
   expect_warning(pcoint.CAIN(L.data, lags=2, type="SL_trend", t_D=t_DF),
                  "Unrecognized elements in 't_D' have been removed: t_error")
+  expect_equal(suppressWarnings(as.t_D(t_DF)), as.t_D(list(t_impulse=20)))  # keeps recognized elements only
 })
 
 

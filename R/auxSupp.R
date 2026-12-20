@@ -86,7 +86,7 @@ as.t_D.default <- function(x, ...){
     if(any(idx_rm)){
       warn_rm = paste0(names_x[idx_rm], collapse=", ")
       warning("Unrecognized elements in 't_D' have been removed: ", warn_rm)
-      x = x[idx_rm]
+      x = x[!idx_rm]
     }
   }
     
@@ -222,7 +222,8 @@ aux_check <- function(x, type_arg, dim_N=NULL, names_i=NULL, tr=FALSE){
     }else if(length(x) == dim_N){
       result = lapply(x, FUN=function(x_i) as.t_D(x_i))
     }else{
-      result = replicate(dim_N, as.t_D(x), simplify=FALSE)
+      t_D    = as.t_D(x)  # check once, warn once
+      result = rep(list(t_D), dim_N)
     }
   }
     
