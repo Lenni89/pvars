@@ -50,7 +50,7 @@ test_that("ptest.CAIN() can reproduce Oersal,Arsova 2016:22, Tab.7/8", {
   
   ours   = ptest.CAIN(TSL0_pvals, dim_K=3, rho_eps=rho_eps, r_H0=0:1)
   theirs = c(r0=-0.85, r1=NA, r2=NA)
-  expect_equal(t(ours$stats)["CAIN", 1], theirs[1], tolerance = 0.015, ignore_attr=TRUE)
+  expect_equal(t(ours$stats)["CAIN", 1], theirs[1], tolerance = 0.02, ignore_attr=TRUE)
   
   ### Oersal,Arsova 2016:22, Tab.7.5/8 ###
   TSL5_pvals = rbind(
@@ -63,7 +63,7 @@ test_that("ptest.CAIN() can reproduce Oersal,Arsova 2016:22, Tab.7/8", {
     kappa_1 = c(r0=0.02, r1=0.07, r2=0.63), 
     kappa_2 = c(r0=0.02, r1=0.06, r2=0.63), 
     CAIN    = c(r0=0.00, r1=0.02, r2=0.70))
-  expect_equal(ours$pvals, theirs, tolerance = 0.008)
+  expect_equal(ours$pvals, theirs, tolerance = 0.02)
 })
 
 

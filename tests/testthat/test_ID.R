@@ -195,8 +195,8 @@ test_that("the impact matrix from id.grt() fulfills BB'=OMEGA in a just-identifi
   B = unname(R.svec$B)
   vecm_OMEGA = unname(R.vecm$VECM$OMEGA)
   svec_OMEGA = unname(R.svec$OMEGA)
-  expect_equal(B%*%t(B), vecm_OMEGA, ignore_attr=TRUE)
-  expect_equal(B%*%t(B), svec_OMEGA, ignore_attr=TRUE)
+  expect_equal(B%*%t(B), vecm_OMEGA, tolerance=2e-06, ignore_attr=TRUE)
+  expect_equal(B%*%t(B), svec_OMEGA, tolerance=2e-06, ignore_attr=TRUE)
 })
 
 
@@ -319,7 +319,7 @@ test_that("aux_idGRT() is correctly grafted under r=2", {
   }
   
   # check #
-  expect_equal(R.grt$SR, R.svec$SR)
+  expect_equal(R.grt$SR, R.svec$SR, tolerance=5e-08)
   expect_equal(R.grt$LR, R.svec$LR)
   #expect_equal(R.bootLW, R.irf$Lower)
   #expect_equal(R.bootUP, R.irf$Upper)

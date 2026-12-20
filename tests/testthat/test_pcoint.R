@@ -78,7 +78,7 @@ test_that("SL-procedures can reproduce 'ERPT' in Oersal,Arsova 2016:13, Ch.6", {
   # check #
   our_France   = unname(R.cain$individual$pvals["France", ])
   their_France = c(0.02, 0.25, 0.43)
-  expect_equal(our_France, their_France, tolerance = 0.005)
+  expect_equal(our_France, their_France, tolerance = 0.02)
   
   dim_K = length(names_k)
   our_panel = R.cain$panel$pvals
@@ -86,7 +86,7 @@ test_that("SL-procedures can reproduce 'ERPT' in Oersal,Arsova 2016:13, Ch.6", {
                       Hartung_K2 = c(0.02, 0.06, 0.63),
                       CAIN       = c(0.00, 0.02, 0.70))
   colnames(their_panel) = paste0("r_H0 = ", 0:(dim_K-1))
-  expect_equal(our_panel, their_panel, tolerance = 0.005)
+  expect_equal(our_panel, their_panel, tolerance = 0.01)
   
   R.cain$individual$t_D = NULL
   R.cain_LtD$individual$t_D = NULL

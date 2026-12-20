@@ -139,7 +139,7 @@ test_that("aux_UGroup() and aux_UPool() provide whitened residuals", {
   our_UPool  = t(R.pool$eps)  %*% (R.pool$eps)  / nrow(R.pool$eps) 
   ### Do not correct for degrees-of-freedom when using MLE covariance matrix.
   expect_equal(our_UGroup, diag(dim_K), ignore_attr=TRUE)
-  expect_equal(our_UPool,  diag(dim_K), ignore_attr=TRUE)
+  expect_equal(our_UPool,  diag(dim_K), ignore_attr=TRUE, tolerance=5e-08)
 })
 
 

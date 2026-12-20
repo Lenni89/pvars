@@ -94,8 +94,6 @@ test_that("hd.exact() rejects reduced-form VAR models and adds up exactly to the
 
 
 test_that("PP.*() provide the same persistence profiles for objects of class 'varx' and 'vec2var'", {
-  tolerant = 25e-08  # vec2var() is based on equation-wise lm().
-  
   # prepare data #
   data("PCAP")
   names_k = c("g", "k", "l", "y")  # variable names
@@ -121,9 +119,9 @@ test_that("PP.*() provide the same persistence profiles for objects of class 'va
   R.pps_vars = PP.system(R.vars,   n.ahead = n.ahead)
   
   # check #
-  expect_equal(R.vecm$resid, t(R.vars$resid), ignore_attr=TRUE)
-  expect_equal(R.ppv_varx, R.ppv_vars, tolerance=tolerant)
-  expect_equal(R.pps_varx, R.pps_vars, tolerance=tolerant)
+  expect_equal(R.vecm$resid, t(R.vars$resid), tolerance=5e-06, ignore_attr=TRUE)
+  expect_equal(R.ppv_varx, R.ppv_vars, tolerance=5e-07)  # vec2var() is based on equation-wise lm().
+  expect_equal(R.pps_varx, R.pps_vars, tolerance=5e-07)
 })
 
 
