@@ -4,8 +4,9 @@
 ###  UNIT TESTS  ###
 ####################
 #
-# For exported "svarfevd", "svarhd", "svarirf",
-# "sboot" functions, and supporting modules.
+# For exported "svarfevd", "svarhd", "svarirf", 
+# "sboot","rboot", residual diagnostics, 
+# and supporting modules.
 
 
 test_that("irf.*(), fevd.*(), and hd.exact() provide the same results for 'svars', 'L.varx', and 'pvarx'", {
@@ -363,4 +364,69 @@ test_that("sboot.pmb() return identical SVECM results under weighting and subset
   expect_equal(R.pmb1$B, R.pmb2$B)
 })
 
+
+test_that("the residual diagnostics reproduce example from vars package", {
+  # VAR model #
+  data("Canada", package="vars")
+  var.2c = vars::VAR(Canada, p = 2, type = "const") ### p=3 generates computationally singular matrices in test.serial(lag.h>2)
+  
+  # vars package #
+  R.norm = vars::normality.test(var.2c, multivariate.only = FALSE)
+  R.arch = vars::arch.test(var.2c, lags.multi = 5, lags.single = 5, multivariate.only = FALSE)
+  R.seBG = vars::serial.test(var.2c, lags.bg = 2, type = "BG")
+  R.seES = vars::serial.test(var.2c, lags.bg = 2, type = "ES")
+  
+  vars_norm = sapply(R.norm$jb.mul, function(x) x$p.value)
+  vars_arch = R.arch$arch.mul$p.value
+  vars_seri = c(R.seBG$serial$p.value, R.seES$serial$p.value)
+  
+  # pvars package: p-values from multivariate tests #
+  resids = resid(var.2c)
+  our_norm = test.normality(u=resids)
+  our_arch = test.arch(u=resids, lag.h=5)
+  our_seri = test.serial(u=resids, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))])
+  
+  # check #
+  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
+  expect_equal(our_arch, vars_arch, ignore_attr=TRUE)
+  expect_equal(our_seri[1], vars_seri[1], ignore_attr=TRUE)  # BG test
+  expect_equal(our_seri[2], vars_seri[2], ignore_attr=TRUE, tolerance=5e-3)  # ES test, vars rounds df2 = floor(N*r - q), pvars does not
+  
+  # compare test statistics of exported functions of vars and pvars #
+  our_norm  = rboot.normality(var.2c, n.boot=5)$stats[ , "MULTI"]
+  vars_norm = sapply(R.norm$jb.mul, function(x) x$statistic)
+  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
+  
+  # pvars package: p-values from univariate tests #
+  # our_unorm = apply(resids, MARGIN=2, FUN=function(x) test.normality(u=x))
+  # our_uarch = apply(resids, MARGIN=2, FUN=function(x) test.arch(u=x, lag.h=5))
+  # our_useri = apply(resids, MARGIN=2, FUN=function(x) test.serial(u=x, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))]))
+})
+
+
+test_that("rboot.normality() deletes an erroneous bootstrap replication of a VECM and warns about it", {
+  # prepare data #
+  data("PCAP")
+  names_k = c("g", "k", "l", "y")  # variable names
+  R.data  = ts(PCAP[PCAP$id_i==levels(PCAP$id_i)[1], names_k], start=1960, end=2019, frequency=1)
+  R.vecm  = VECM(y=R.data, dim_p=2, dim_r=1, type="Case4")
+  n.boot  = 5
+  
+  # let only the first re-estimation by reduced-rank regression fail #
+  aux_RRR_orig = aux_RRR
+  n.calls = 0
+  local_mocked_bindings(aux_RRR = function(...){
+    n.calls <<- n.calls + 1
+    if(n.calls == 1){ stop("controlled failure") }
+    aux_RRR_orig(...)
+  })
+  
+  # check deletion and warning #
+  expect_warning(R.rboot <- rboot.normality(R.vecm, n.boot=n.boot, fix_beta=FALSE),  # "<-" assigns within the expectation
+                 "Erroneous bootstrap replications have been deleted: 1 run\\(s\\)")
+  expect_identical(n.calls, n.boot)
+  expect_equal(dim(R.rboot$sim)[3], n.boot-1)
+  expect_equal(R.rboot$args_rboot$n.boot, n.boot-1)
+  expect_false(anyNA(R.rboot$pvals))
+})
 

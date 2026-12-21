@@ -257,6 +257,9 @@ sboot.mb <- function(x, b.length=1, n.ahead=20, n.boot=500, n.cores=1, fix_beta=
   # run bootstrap procedure
   L.boot    = pbapply::pblapply(L.star, FUN=function(n) try(sbootf(n), silent=TRUE), cl=n.cores)
   idx_error = sapply(L.boot, FUN=function(n) inherits(n, "try-error"))
+  if(all(idx_error)){
+    stop("All bootstrap replications have failed. First error: ", conditionMessage(attr(L.boot[[1]], "condition")))
+  }
   if(any(idx_error)){
     L.star[idx_error] = NULL
     L.boot[idx_error] = NULL
@@ -616,6 +619,9 @@ sboot.pmb <- function(x, b.dim=c(1, 1), n.ahead=20, n.boot=500, n.cores=1, fix_b
   # run bootstrap procedure
   L.boot    = pbapply::pblapply(L.star, FUN=function(n) try(sbootf(n), silent=TRUE), cl=n.cores)
   idx_error = sapply(L.boot, FUN=function(n) inherits(n, "try-error"))
+  if(all(idx_error)){
+    stop("All bootstrap replications have failed. First error: ", conditionMessage(attr(L.boot[[1]], "condition")))
+  }
   if(any(idx_error)){
     L.star[idx_error] = NULL
     L.boot[idx_error] = NULL

@@ -4,49 +4,8 @@
 ###  UNIT TESTS  ###
 ####################
 #
-# For exported "id" functions, 
-# their auxiliary modules, 
-# and residual diagnostics.
-
-
-test_that("the residual diagnostics reproduce example from vars package", {
-  # VAR model #
-  library("vars")
-  data(Canada)
-  var.2c <- vars::VAR(Canada, p = 2, type = "const") ### p=3 generates computationally singular matrices in test.serial(lag.h>2)
-  
-  # vars package #
-  R.norm = vars::normality.test(var.2c, multivariate.only = FALSE)
-  R.arch = vars::arch.test(var.2c, lags.multi = 5, lags.single = 5, multivariate.only = FALSE)
-  R.seBG = vars::serial.test(var.2c, lags.bg = 2, type = "BG")
-  R.seES = vars::serial.test(var.2c, lags.bg = 2, type = "ES")
-  
-  vars_norm = sapply(R.norm$jb.mul, function(x) x$p.value)
-  vars_arch = R.arch$arch.mul$p.value
-  vars_seri = c(R.seBG$serial$p.value, R.seES$serial$p.value)
-  
-  # pvars package: p-values from multivariate tests #
-  resids = resid(var.2c)
-  our_norm = test.normality(u=resids)
-  our_arch = test.arch(u=resids, lag.h=5)
-  our_seri = test.serial(u=resids, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))])
-  
-  # check #
-  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
-  expect_equal(our_arch, vars_arch, ignore_attr=TRUE)
-  expect_equal(our_seri[1], vars_seri[1], ignore_attr=TRUE)  # BG test
-  expect_equal(our_seri[2], vars_seri[2], ignore_attr=TRUE, tolerance=5e-3)  # ES test, vars rounds df2 = floor(N*r - q), pvars does not
-  
-  # compare test statistics of exported functions of vars and pvars #
-  our_norm  = rboot.normality(var.2c, n.boot=5)$stats[ , "MULTI"]
-  vars_norm = sapply(R.norm$jb.mul, function(x) x$statistic)
-  expect_equal(our_norm, vars_norm, ignore_attr=TRUE)
-  
-  # pvars package: p-values from univariate tests #
-  # our_unorm = apply(resids, MARGIN=2, FUN=function(x) test.normality(u=x))
-  # our_uarch = apply(resids, MARGIN=2, FUN=function(x) test.arch(u=x, lag.h=5))
-  # our_useri = apply(resids, MARGIN=2, FUN=function(x) test.serial(u=x, lag.h=2, x=var.2c$datamat[ ,-(1:ncol(var.2c$y))]))
-})
+# For exported "id" functions
+# and their auxiliary modules.
 
 
 test_that("id.iv() returns the same B for all S2=c('MR', 'JL', 'NQ') if there is L=1 proxy", {

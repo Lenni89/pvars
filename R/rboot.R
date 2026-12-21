@@ -75,6 +75,7 @@ rboot.normality <- function(x, n.boot=1000, n.cores=1, fix_beta=FALSE){
   
   # run bootstrap procedure
   sim = boot_JB(x=x, n.boot=n.boot, n.cores=n.cores, fix_beta=fix_beta)
+  n.boot = dim(sim)[3]  # number of successful bootstrap replications
   ### TODO: if(n.boot<0){ distribution="theoretical" }  # for parent class "rtest"
   
   # calculate test statistics
@@ -290,8 +291,19 @@ boot_JB <- function(x, n.boot=1000, n.cores=1, fix_beta=FALSE){
     return(cbind(MULTI=stats_mlt, stats_uni))
   }
   
-  # run bootstrap-loop and return result
-  result = pbapply::pbsapply(L.star, FUN=function(n) bootf(n), cl=n.cores, simplify="array")
+  # run bootstrap-loop
+  L.boot    = pbapply::pblapply(L.star, FUN=function(n) try(bootf(n), silent=TRUE), cl=n.cores)
+  idx_error = sapply(L.boot, FUN=function(n) inherits(n, "try-error"))
+  if(all(idx_error)){
+    stop("All bootstrap replications have failed. First error: ", conditionMessage(attr(L.boot[[1]], "condition")))
+  }
+  if(any(idx_error)){
+    L.boot[idx_error] = NULL
+    warning("Erroneous bootstrap replications have been deleted: ", sum(idx_error), " run(s)")
+  }
+
+  # return result
+  result = simplify2array(L.boot, higher=TRUE)
   return(result)
 }
 
